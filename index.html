@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Valentin 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <img id="kitty" src="kitty.gif" alt="Hello Kitty" class="floating-kitty">
+
+    <div class="left-block">
+        <div class="video-box">
+            <video id="mainVideo" src="video.mp4" controls loop playsinline></video>
+            <div id="videoOverlay" class="video-overlay">
+                <p>Cliquez pour révéler... ✨</p>
+            </div>
+        </div>
+        <div class="neon-white">S + J</div>
+    </div>
+
+    <div class="main-ui">
+        <h1>💖 Veux-tu être mon Valentin ? 💖</h1>
+        <div class="btn-group">
+            <button id="yes">OUI 💘</button>
+            <button id="no">NON ❌</button>
+        </div>
+        <div id="message"></div>
+        <div id="sub-message"></div>
+    </div>
+
+    <div class="photos-grid">
+        <img src="photo1.png" class="sticker">
+        <img src="photo2.png" class="sticker">
+        <img src="photo3.png" class="sticker">
+        <img src="photo4.png" class="sticker">
+        <img src="photo5.png" class="sticker">
+    </div>
+
+    <div id="message-icon" class="message-bubble">📩</div>
+    <div id="custom-popup" class="popup-overlay">
+        <div class="popup-content">
+            <p>La vidéo, je l’ai faite un peu à l’arrache, mais je voulais surtout un truc unique. C’était la première fois que je créais un site web j'espère t'aime bien le hello kitty qui flotte je voulais faire comme les DvD sur les télé à l'ancienne donc j'ai pris cette idée la, comme tu le sais j'avais plus sous 😂 donc j'ai décidé de faire ça, j'en ai vu plein sur tiktok mais vaziii je me suis dit que c'était pas trop unique donc je l'ai fait moi même.
+En tout cas, j’espère que tu as kiffé le site que j’ai fait pour toiiii 🤗</p>
+            <button id="close-popup">Fermer</button>
+        </div>
+    </div>
+
+    <img id="success-gif" src="love.gif">
+    <audio id="boomSound" src="boom.mp3"></audio>
+    <audio id="yesSound" src="yay.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

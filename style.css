@@ -1,0 +1,99 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: linear-gradient(-45deg, #ff4d6d, #ff8fa3, #ffc2d1, #ffe5ec);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.floating-kitty { position: fixed; width: 80px; z-index: 999; pointer-events: none; }
+
+.left-block {
+    position: fixed; left: 40px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 15px; z-index: 100;
+}
+.video-box {
+    position: relative; width: 280px; border-radius: 20px; border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; background: black;
+}
+.video-box video { width: 100%; display: block; }
+.video-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.95); display: flex; justify-content: center;
+    align-items: center; color: white; cursor: pointer; z-index: 10;
+}
+.video-overlay.hidden { display: none; }
+
+.neon-white {
+    font-family: 'Dancing Script', cursive; color: #fff; font-size: 90px;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff8fa3; margin-top: 10px;
+}
+
+.photos-grid {
+    position: fixed; right: 40px; top: 50%; transform: translateY(-50%);
+    display: grid; grid-template-columns: repeat(2, 160px); gap: 20px; z-index: 10;
+}
+.sticker {
+    width: 160px; height: 160px; object-fit: cover; border: 5px solid white;
+    border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.sticker:nth-child(1) { transform: rotate(-5deg); }
+.sticker:nth-child(2) { transform: rotate(5deg); }
+.sticker:nth-child(3) { transform: rotate(3deg); }
+.sticker:nth-child(4) { transform: rotate(-3deg); }
+.sticker:nth-child(5) { grid-column: span 2; justify-self: center; width: 170px; transform: rotate(2deg); }
+.sticker:hover { transform: scale(1.4) rotate(0deg) !important; z-index: 500; }
+
+.main-ui { text-align: center; z-index: 60; padding: 0 20px; }
+h1 { color: white; font-size: 30px; white-space: nowrap; text-shadow: 0 4px 10px rgba(0,0,0,0.3); margin-bottom: 30px; }
+#message { color: white; font-size: 35px; font-weight: bold; margin-top: 20px; }
+#sub-message { 
+    color: #fff; font-size: 22px; margin-top: 15px; font-weight: bold; text-transform: uppercase;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff0000, 0 0 30px #ff0000;
+    animation: pulseNeon 1.5s infinite alternate;
+}
+
+.btn-group { display: flex; gap: 20px; justify-content: center; }
+button { font-size: 20px; padding: 12px 30px; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+#yes { background: #ff4d6d; color: white; }
+#no { background: #eee; color: #333; white-space: pre-line; line-height: 1.2; }
+
+/* POSITIONNEMENT DE L'ICÔNE EN BAS AU MILIEU */
+#message-icon {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* Pour centrer parfaitement */
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.popup-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 2000;
+    justify-content: center; align-items: center;
+}
+.popup-content {
+    background: white; padding: 30px; border-radius: 20px; text-align: center;
+    max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.popup-content button { background: #ff4d6d; color: white; margin-top: 20px; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; }
+
+.explode-animation { animation: explode 0.5s forwards; pointer-events: none; }
+@keyframes explode { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; filter: blur(20px); } }
+@keyframes pulseNeon { from { opacity: 0.8; } to { opacity: 1; transform: scale(1.05); } }
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+#success-gif { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 9999; }
